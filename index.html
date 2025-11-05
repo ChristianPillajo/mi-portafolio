@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Portafolio 〞 Christian Pillajo</title>
+  <meta name="description" content="Portafolio profesional de Tu Nombre 〞 desarrollador/a web, proyectos, habilidades y contacto." />
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/icons/favicon.svg" />
+</head>
+<body id="top">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-md navbar-light bg-white sticky-top shadow-sm" aria-label="Navegaci車n principal">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">Christian Pillajo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Mostrar navegaci車n">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portafolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / INICIO -->
+  <header id="inicio" class="hero-section py-5">
+    <div class="container">
+      <div class="row align-items-center gx-5">
+        <div class="col-lg-6 text-center text-lg-start">
+          <p class="eyebrow">Hola, soy</p>
+          <h1 class="display-5 fw-bold">Christian Pillajo</h1>
+          <p class="lead text-muted mb-4">Desarrollador/a Web - UI/UX - Aplicaciones modernas</p>
+          <p>
+            <a class="btn btn-primary me-2" href="#contacto">Contrátame</a>
+            <a class="btn btn-outline-secondary" href="#portfolio">Ver proyectos</a>
+          </p>
+          <div class="mt-4">
+            <!-- Peque?a lista de tecnolog赤as -->
+            <span class="badge bg-light border text-muted me-1">HTML5</span>
+            <span class="badge bg-light border text-muted me-1">CSS3</span>
+            <span class="badge bg-light border text-muted me-1">JavaScript</span>
+            <span class="badge bg-light border text-muted">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img src="assets/img/criss.jpg" alt="Foto de Tu Nombre" class="profile-photo shadow rounded-circle" width="260" height="260" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE Mí -->
+  <section id="sobre-mi" class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2>Sobre mí</h2>
+          <p class="text-muted">Soy desarrollador/a web con años de experiencia en construir aplicaciones responsivas y accesibles. Me encanta convertir ideas en productos digitales que resuelven problemas reales.</p>
+          <ul class="list-unstyled">
+            <li><strong>Especialidad:</strong> Frontend, Single Page Apps, UI accesible</li>
+            <li><strong>Tools:</strong> Git, Webpack, Bootstrap, React (opcional)</li>
+            <li><strong>Idiomas:</strong> Español (nativo), Inglés (intermedio-avanzado)</li>
+          </ul>
+          <a class="btn btn-outline-primary mt-3" href="assets/CV-TuNombre.pdf" target="_blank" rel="noopener">Descargar CV</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-3 shadow-sm">
+            <h3 class="h5">Resumen rápido</h3>
+            <p class="mb-0 text-muted">He trabajado en proyectos para pequeñas empresas y startups, implementando desde landings hasta aplicaciones con autenticación y paneles administrativos.</p>
+            <div class="mt-3 d-flex gap-2">
+              <a class="btn btn-sm btn-outline-secondary" href="#portfolio">Ver proyectos</a>
+              <a class="btn btn-sm btn-outline-secondary" href="#contacto">Contactar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="py-5 bg-light">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Portafolio</h2>
+        <p class="text-muted mb-0">Proyectos destacados</p>
+      </div>
+
+      <div id="projectsGrid" class="row g-4" aria-live="polite">
+        <!-- Los proyectos se inyectan con JS para facilitar mantenimiento -->
+      </div>
+
+      <!-- Modal de detalle de proyecto -->
+      <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="projectModalLabel">Detalles del proyecto</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+              <img id="modalImg" src="" alt="" class="img-fluid mb-3 rounded">
+              <p id="modalDesc"></p>
+              <p id="modalTech" class="mb-0"><strong>Tecnologías:</strong> <span></span></p>
+            </div>
+            <div class="modal-footer">
+              <a id="modalLink"  href="#" target="_blank" rel="noopener"></a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HABILIDADES / SERVICIOS -->
+  <section id="habilidades" class="py-5">
+    <div class="container">
+      <h2>Habilidades & Servicios</h2>
+      <p class="text-muted">Ofrezco servicios desde desarrollo frontend hasta consultoría.</p>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="service-card card h-100 p-3">
+            <h3 class="h5">Desarrollo Web</h3>
+            <p class="small text-muted">HTML5, CSS3, JavaScript, SPA, PWA.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card card h-100 p-3">
+            <h3 class="h5">Diseño UI/UX</h3>
+            <p class="small text-muted">Prototipos, accesibilidad, pruebas de usabilidad.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card card h-100 p-3">
+            <h3 class="h5">Mantenimiento & Soporte</h3>
+            <p class="small text-muted">Optimización de rendimiento, corrección de bugs.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <h3 class="h5">Competencias técnicas</h3>
+      <div class="row g-3 align-items-center">
+        <div class="col-6 col-md-3">
+          <label class="form-label small">HTML & CSS</label>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
+            <div class="progress-bar" style="width: 90%;">90%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">JavaScript</label>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
+            <div class="progress-bar" style="width: 80%;">80%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">Bootstrap</label>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+            <div class="progress-bar" style="width: 85%;">85%</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label small">Accesibilidad</label>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+            <div class="progress-bar" style="width: 75%;">75%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-5 bg-light">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p class="text-muted">?Tienes un proyecto o idea? Escríbeme.</p>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <form id="contactForm" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="name" name="name" required aria-required="true" />
+              <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" name="email" required aria-required="true" />
+              <div class="invalid-feedback">Introduce un correo válido.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Mensaje</label>
+              <textarea class="form-control" id="message" name="message" rows="5" required aria-required="true"></textarea>
+              <div class="invalid-feedback">Escribe un mensaje.</div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+              <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
+            </div>
+
+            <div id="formFeedback" class="mt-3" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-3 shadow-sm">
+            <h3 class="h6">Información</h3>
+            <p class="mb-1"><strong>Email:</strong> <a href="christianpillajo.0606@gmail.com">christianpillajo.0606@gmail.com</a></p>
+            <p class="mb-1"><strong>Teléfono:</strong> <a href="tel:0993694388">+0993694388</a></p>
+            <p class="mb-0"><strong>Ubicación:</strong> Quito, Ecuador</p>
+
+            <hr>
+
+            <h4 class="h6">Redes</h4>
+            <p class="mb-0">
+              <a class="me-2" href="https://github.com/tuusuario" target="_blank" rel="noopener">GitHub</a>
+              <a class="me-2" href="https://www.facebook.com/ChrizthianPillajo/" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.instagram.com/stories/christian_david86/" target="_blank" rel="noopener">Instagram</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 bg-white border-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <small class="text-muted">- <span id="year"></span> Christian Pillajo. Todos los derechos reservados.</small>
+      <a href="#top" class="text-decoration-none">Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS + Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>
